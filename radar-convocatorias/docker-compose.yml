@@ -1,0 +1,13 @@
+services:
+  radar:
+    build: .
+    container_name: radar-convocatorias
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"   # ponlo detrás de Caddy/Nginx con HTTPS
+    volumes:
+      - ./data:/var/www/radar/data
+      - ./public/uploads:/var/www/radar/public/uploads
+      - ./.env:/var/www/radar/.env:ro
+    environment:
+      - TZ=Europe/Madrid

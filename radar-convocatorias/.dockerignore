@@ -1,0 +1,8 @@
+.env
+data/*.sqlite*
+data/sesiones
+public/uploads/*.jpg
+public/uploads/*.png
+public/uploads/*.webp
+public/uploads/*.gif
+.git

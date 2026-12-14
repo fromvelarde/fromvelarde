@@ -1,0 +1,12 @@
+# Si subes TODA la carpeta dentro de public_html (y no puedes apuntar el dominio a /public),
+# esta regla sirve la app desde public/ y bloquea el acceso a src/, data/, .env, etc.
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(\.env|\.git|src|data|cron|bin|tests)(/|$) - [F,L]
+  RewriteCond %{REQUEST_URI} !/public/
+  RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
